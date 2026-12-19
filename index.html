@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Liste de vinyles 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap">
+<style>
+  /* Bandeau bleu, puis toutes les cartes sur une seule page. */
+  :root {
+    --bleu: #2502d0;
+    --bleu-survol: #1b019c;
+    --fond: #f2f4f6;
+    --carte: #ffffff;
+    --encre: #0d0b1f;
+    --encre-douce: #5a5d70;
+    --trait: #dfe2ea;
+    --coeur: #df5252;
+    --etoile: #e39b00;
+    --promo: #c8372f;
+    --police: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --corps: 0.875rem;
+    --titre-carte: 1rem;
+    --marge: clamp(16px, 2.7vw, 32px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font-family: var(--police);
+    font-size: var(--corps);
+    line-height: 1.45;
+  }
+
+  .cadre {
+    max-width: 1190px;
+    margin-inline: auto;
+    padding-inline: var(--marge);
+  }
+
+  /* Bandeau */
+  .entete {
+    background: var(--bleu);
+    color: #fff;
+    padding-block: clamp(20px, 3vw, 28px);
+  }
+
+  .titre {
+    margin: 0;
+    font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .titre strong { font-weight: 900; }
+
+  /* Contenu */
+  main { padding-block: clamp(20px, 3vw, 32px) 48px; }
+
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+    gap: 20px 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case { container-type: inline-size; }
+
+  /* Carte produit : visuel en haut sur mobile, à gauche dès que la place le permet. */
+  .carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--carte);
+  }
+
+  .visuel {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--carte);
+  }
+
+  .visuel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 20px;
+  }
+
+  .visuel img.plein {
+    object-fit: cover;
+    padding: 0;
+  }
+
+  .visuel.sans-image {
+    display: grid;
+    place-items: center;
+    background: var(--trait);
+    color: var(--encre-douce);
+    text-decoration: none;
+  }
+
+  .visuel.sans-image img { display: none; }
+  .visuel.sans-image::after { content: "Visuel indisponible"; }
+
+  .promo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--promo);
+    color: #fff;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .contenu {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px 16px 16px;
+  }
+
+  .texte { flex: 1; }
+
+  .carte-titre {
+    margin: 0;
+    font-size: var(--titre-carte);
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .carte-description {
+    margin: 8px 0 0;
+    color: var(--encre-douce);
+  }
+
+  .envie {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tarif {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .ancien-prix {
+    color: var(--encre-douce);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .etoiles { display: inline-flex; }
+  .etoiles svg { width: 24px; height: 24px; }
+  .etoiles svg + svg { margin-left: -2px; }
+  .etoiles path {
+    fill: none;
+    stroke: var(--etoile);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .etoiles .plein path { fill: var(--etoile); }
+
+  .offert {
+    color: var(--coeur);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .prix {
+    color: var(--bleu);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bouton {
+    display: block;
+    padding: 14px 20px;
+    border-radius: 4px;
+    background: var(--bleu);
+    color: #fff;
+    font-size: var(--titre-carte);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .bouton:hover { background: var(--bleu-survol); }
+
+  @container (min-width: 440px) {
+    .carte { flex-direction: row; }
+    .visuel { flex: 0 0 50%; align-self: stretch; }
+    .contenu { padding-top: 24px; }
+  }
+
+  .pied {
+    padding-block: 0 40px;
+    color: var(--encre-douce);
+  }
+
+  .pied p { margin: 0; }
+
+  :focus-visible {
+    outline: 3px solid var(--coeur);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bouton { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="cadre">
+    <h1 class="titre">Liste de vinyles <strong>2026</strong></h1>
+  </div>
+</header>
+
+<main class="cadre" id="contenu"></main>
+
+<footer class="pied">
+  <div class="cadre"><p id="maj"></p></div>
+</footer>
+
+<script>
+  /*
+    Pour ajouter un cadeau : copier un bloc dans PRODUITS et changer les valeurs.
+    etoiles   : de 0 à 3 (3 = on le veut vraiment)
+    ancienPrix: prix avant remise ; sa présence affiche l'étiquette « Promo »
+    offert    : true quand le cadeau a déjà été offert (remplace les étoiles)
+    cadrage   : "plein" si la photo doit remplir le carré, sinon rien
+    ancrage   : point de la photo à garder visible quand elle est recadrée (ex. "50% 100%" = le bas)
+    decalage  : déplacement de la photo dans le carré (ex. "0 -37.5%" = remontée)
+  */
+  const MISE_A_JOUR = "18 décembre 2026";
+
+  const PRODUITS = [
+    {
+      titre: "Daft Punk, Random Access Memories",
+      description: "Album en vinyle.",
+      prix: 27.99,
+      etoiles: 1,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/90/7a/4c/5012112/1507-1/tsp20250911110155/Random-Acce-Memories.jpg",
+      lien: "https://www.fnac.com/a5806286/Daft-Punk-Random-Access-Memories-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Daft Punk, Tron : Legacy",
+      description: "Édition limitée, vinyle bleu.",
+      prix: 46.03,
+      etoiles: 3,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/c8/67/1b/18573256/1507-1/tsp20260729113056/Tron-Legacy-Edition-Limitee-Vinyle-Bleu.jpg",
+      lien: "https://www.fnac.com/a21168016/Daft-Punk-Tron-Legacy-Edition-Limitee-Vinyle-Bleu-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Linkin Park, Meteora",
+      description: "Édition limitée, vinyle or et rouge translucide.",
+      prix: 27,
+      ancienPrix: 30.99,
+      etoiles: 2,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/67/c6/13/18073191/1507-1/tsp20240607093044/Meteora-Edition-Limitee-Vinyle-Or-et-Rouge-Translucide.jpg",
+      lien: "https://www.fnac.com/a20635081/Linkin-Park-Meteora-Edition-Limitee-Vinyle-Or-et-Rouge-Translucide-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Linkin Park, Hybrid Theory",
+      description: "Édition limitée, vinyle jaune translucide.",
+      prix: 38.35,
+      etoiles: 2,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/52/75/13/18052434/1507-1/tsp20240607093044/Hybrid-Theory-Edition-Limitee-Vinyle-Jaune-Translucide.jpg",
+      lien: "https://www.fnac.com/a20617194/Linkin-Park-Hybrid-Theory-Edition-Limitee-Vinyle-Jaune-Translucide-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Sum 41, All The Good Sh**",
+      description: "14 Solid Gold Hits 2000-2008, édition limitée Fnac, vinyle vert et rouge galaxie.",
+      prix: 43.36,
+      etoiles: 3,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/3b/86/18/18384443/1507-1/tsp20241029104056/All-The-Good-Sh-14-Solid-Gold-Hits-2000-2008-Edition-Limitee-Exclusivite-Fnac-Vinyle-Vert-et-Rouge-Galaxie.jpg",
+      lien: "https://www.fnac.com/a20965654/Sum-41-All-The-Good-Sh-14-Solid-Gold-Hits-2000-2008-Edition-Limitee-Exclusivite-Fnac-Vinyle-Vert-et-Rouge-Galaxie-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Simple Plan, No Pads, No Helmets, Just Balls",
+      description: "Alt 75, édition limitée, vinyle transparent. En rupture de stock à la Fnac.",
+      prix: 38.35,
+      etoiles: 1,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/ec/48/e9/15288556/1507-1/tsp20230331154500/No-Pads-No-Helmets-Just-Balls-Alt-75.jpg",
+      lien: "https://www.fnac.com/a17926323/Simple-Plan-No-Pads-No-Helmets-Just-Balls-Alt-75-Edition-Limitee-Vinyle-Transparent-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Guns N' Roses, Appetite For Destruction",
+      description: "Édition limitée.",
+      prix: 20,
+      etoiles: 1,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/a3/5e/23/2317987/1507-1/tsp20260415150134/Appetite-For-Destruction-Edition-Limitee.jpg",
+      lien: "https://www.fnac.com/a2324184/Guns-N-Roses-Appetite-for-destruction-Edition-limitee-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Dance Gavin Dance, Mothership",
+      description: "Édition 10e anniversaire, édition limitée, vinyle bleu océan pailleté.",
+      prix: 28.99,
+      etoiles: 3,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/05/71/37/20410629/1507-1/tsp20260605091054/Mothership-10-Year-Anniversary-Edition-Edition-Limitee-Vinyle-Bleu-Ocean-Paillete.jpg",
+      lien: "https://www.fnac.com/a23181007/Dance-Gavin-Dance-Mothership-10-Year-Anniversary-Edition-Edition-Limitee-Vinyle-Bleu-Ocean-Paillete-Vinyle-album",
+      boutique: "Fnac"
+    },
+    {
+      titre: "Airbourne, Runnin' Wild",
+      description: "Vinyle rouge transparent.",
+      prix: 23.94,
+      etoiles: 1,
+      image: "https://static.fnac-static.com/multimedia/Images/FR/NR/ca/7a/d3/13859530/1507-1/tsp20211125102045/Runnin-Wild-Vinyle-Rouge-Transparent.jpg",
+      lien: "https://www.fnac.com/a16345839/Airbourne-Runnin-Wild-Vinyle-Rouge-Transparent-Vinyle-album",
+      boutique: "Fnac"
+    }
+  ];
+
+  const ETOILE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17.1 6.6 20l1.1-6.1L3.2 9.6l6.1-.8Z"/></svg>';
+  const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+
+  const el = (balise, classe, texte) => {
+    const noeud = document.createElement(balise);
+    if (classe) noeud.className = classe;
+    if (texte != null) noeud.textContent = texte;
+    return noeud;
+  };
+
+  function carte(p) {
+    const boite = el("li", "case");
+    const article = el("article", "carte");
+
+    const visuel = el("a", "visuel");
+    visuel.href = p.lien;
+    visuel.target = "_blank";
+    visuel.rel = "noopener";
+    visuel.tabIndex = -1;
+    visuel.setAttribute("aria-hidden", "true");
+    if (p.image) {
+      const img = el("img", p.cadrage === "plein" ? "plein" : "");
+      img.alt = "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => visuel.classList.add("sans-image"));
+      if (p.ancrage) img.style.objectPosition = p.ancrage;
+      if (p.decalage) img.style.translate = p.decalage;
+      img.src = p.image;
+      visuel.append(img);
+    } else {
+      visuel.classList.add("sans-image");
+    }
+
+    const contenu = el("div", "contenu");
+    const texte = el("div", "texte");
+    texte.append(el("h3", "carte-titre", p.titre));
+    if (p.description) texte.append(el("p", "carte-description", p.description));
+
+    const envie = el("div", "envie");
+    if (p.offert) {
+      envie.append(el("span", "offert", "Offert"));
+    } else {
+      const n = Math.min(3, Math.max(0, p.etoiles || 0));
+      const etoiles = el("span", "etoiles");
+      etoiles.setAttribute("role", "img");
+      etoiles.setAttribute("aria-label", "Envie : " + n + " sur 3");
+      etoiles.innerHTML = ETOILE.repeat(3);
+      [...etoiles.children].forEach((svg, i) => { if (i < n) svg.classList.add("plein"); });
+      envie.append(etoiles);
+    }
+    const tarif = el("span", "tarif");
+    if (p.ancienPrix) {
+      const ancien = el("s", "ancien-prix", euros.format(p.ancienPrix));
+      ancien.setAttribute("aria-label", "Ancien prix : " + euros.format(p.ancienPrix));
+      tarif.append(ancien);
+    }
+    tarif.append(el("span", "prix", p.prix != null ? euros.format(p.prix) : ""));
+    envie.append(tarif);
+
+    const bouton = el("a", "bouton", "Voir sur " + p.boutique);
+    bouton.href = p.lien;
+    bouton.target = "_blank";
+    bouton.rel = "noopener";
+
+    contenu.append(texte, envie, bouton);
+    if (p.ancienPrix) article.append(el("span", "promo", "Promo"));
+    article.append(visuel, contenu);
+    boite.append(article);
+    return boite;
+  }
+
+  function afficher() {
+    // Les plus voulus d'abord ; à égalité, l'ordre de la liste est conservé.
+    const tries = [...PRODUITS].sort((a, b) => (b.etoiles || 0) - (a.etoiles || 0));
+    const grille = el("ul", "grille");
+    grille.append(...tries.map(carte));
+    document.getElementById("contenu").replaceChildren(grille);
+  }
+
+  document.getElementById("maj").textContent = "Mise à jour le " + MISE_A_JOUR + ".";
+  afficher();
+</script>
+</body>
+</html>
